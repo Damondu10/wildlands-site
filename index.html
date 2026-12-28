@@ -85,16 +85,16 @@
         <details><summary>Y a-t-il des commandes /tpa ou /sethome ?</summary><p>Non, pur esprit Anarchy 2b2t sans téléportation.</p></details>
       </div>
     </section>
-    <section id="vote" style="text-align:center; margin: 0 auto 60px;">
-      <h2>Soutenir Wildlands</h2>
-      <p class="sub">Vote chaque jour pour faire grimper le serveur dans le classement !</p>
-      <div style="display:flex; justify-content:center;">
-        <iframe src="https://craftrank.fr/widget/wildlands" width="340" height="150" style="border:0;max-width:100%" loading="lazy" title="Wildlands sur CraftRank"></iframe>
-      </div>
-      <p style="margin-top:8px; font-size:0.85rem;"><a href="https://craftrank.fr/server/wildlands" target="_blank" rel="noopener" style="color:#f59e0b; text-decoration:none;">Voir la fiche complète sur CraftRank →</a></p>
-    </section>
+    </div>
+  <section id="vote" style="text-align:center; margin: 40px auto 60px; padding: 0 20px;">
+  <h2>Soutenir Wildlands</h2>
+  <p class="sub">Vote chaque jour pour faire grimper le serveur dans le classement !</p>
+  <div style="display:flex; flex-direction:column; align-items:center;">
+    <iframe src="https://craftrank.fr/widget/wildlands" width="340" height="150" style="border:0;max-width:100%" loading="lazy" title="Wildlands sur CraftRank"></iframe>
+    <p style="margin:4px 0 0;font:12px sans-serif"><a href="https://craftrank.fr/server/wildlands" target="_blank" rel="noopener" style="color:#94a3b8;text-decoration:none;">Wildlands sur CraftRank, classement des serveurs Minecraft</a></p>
   </div>
-  <footer><strong>WILDLANDS</strong> © 2026 • IP : <code>wildlands-smp.ice.lol</code> • Discord : <code>discord.gg/tZXQ2TrXeH</code></footer>
+</section>
+<footer><strong>WILDLANDS</strong> © 2026 • IP : <code>wildlands-smp.ice.lol</code> • Discord : <code>discord.gg/tZXQ2TrXeH</code></footer>
   <script>
     function copyIP(){navigator.clipboard.writeText("wildlands-smp.ice.lol");const b=document.getElementById("cb");b.textContent="✅ Copiée !";setTimeout(()=>b.textContent="📋 Copier l'IP",2000);}
     fetch("https://api.mcsrvstat.us/3/wildlands-smp.ice.lol").then(r=>r.json()).then(d=>{const s=document.getElementById("st"),dot=document.getElementById("dot");if(d.online)s.textContent="En ligne • "+d.players.online+"/"+d.players.max;else{s.textContent="IP : wildlands-smp.ice.lol";dot.style.background="#f59e0b";}}).catch(()=>document.getElementById("st").textContent="Java 1.19 • Crack ON");
