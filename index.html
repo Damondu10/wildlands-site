@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WILDLANDS — Serveur Minecraft Anarchy FR</title>
+  <link href="https://https://googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#07080b; --card:rgba(18,22,31,.88); --border:rgba(255,255,255,.08); --gold:#f59e0b; --gold2:#fde68a; --green:#10b981; --discord:#5865F2; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; scroll-behavior:smooth; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.22),transparent 55%),linear-gradient(180deg,#0d1017,#07080b); color:var(--text); line-height:1.6; min-height:100vh; }
+    nav { position:sticky; top:14px; z-index:50; max-width:1060px; margin:14px auto 0; padding:12px 22px; background:rgba(13,16,23,.85); backdrop-filter:blur(12px); border:1px solid var(--border); border-radius:16px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-family:'Cinzel',serif; font-weight:900; font-size:1.35rem; letter-spacing:2px; background:linear-gradient(90deg,#fde68a,#f59e0b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .links { display:flex; gap:20px; } .links a { color:var(--muted); text-decoration:none; font-weight:600; font-size:.9rem; } .links a:hover { color:#fff; }
+    .status { display:inline-flex; align-items:center; gap:8px; background:rgba(16,185,129,.14); border:1px solid rgba(16,185,129,.35); color:#6ee7b7; padding:6px 14px; border-radius:999px; font-size:.82rem; font-weight:700; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+    .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+    .hero { text-align:center; padding:64px 0 44px; }
+    .badge { display:inline-block; background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.3); color:var(--gold2); padding:6px 16px; border-radius:999px; font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
+    h1 { font-family:'Cinzel',serif; font-size:clamp(2.8rem,8vw,5.2rem); font-weight:900; letter-spacing:5px; background:linear-gradient(180deg,#fff,#fde68a 45%,#d97706); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:14px; }
+    .hero p { max-width:600px; margin:0 auto 28px; color:var(--muted); font-size:1.1rem; }
+    .ip-bar { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; background:var(--card); border:1px solid rgba(245,158,11,.4); padding:10px 12px 10px 20px; border-radius:16px; margin-bottom:22px; }
+    .ip-code { font-family:monospace; font-size:1.2rem; font-weight:700; color:#fff; }
+    .btn-copy { background:linear-gradient(135deg,#f59e0b,#b45309); color:#fff; border:none; padding:11px 18px; border-radius:12px; font-weight:800; cursor:pointer; }
+    .actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .btn-discord { background:var(--discord); color:#fff; text-decoration:none; padding:13px 26px; border-radius:14px; font-weight:700; }
+    .btn-sec { background:rgba(255,255,255,.05); color:#fff; text-decoration:none; padding:13px 22px; border-radius:14px; border:1px solid var(--border); font-weight:700; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:20px 0 56px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; text-align:center; }
+    .stat strong { display:block; font-size:1.4rem; color:var(--gold2); } .stat span { font-size:.8rem; color:var(--muted); text-transform:uppercase; }
+    h2 { font-family:'Cinzel',serif; font-size:1.9rem; text-align:center; margin-bottom:8px; }
+    .sub { text-align:center; color:var(--muted); margin-bottom:32px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-bottom:60px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px; }
+    .card h3 { font-size:1.12rem; margin:10px 0 6px; color:var(--gold2); } .card p { color:var(--muted); font-size:.93rem; }
+    .faq { max-width:740px; margin:0 auto 60px; display:flex; flex-direction:column; gap:10px; }
+    details { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 20px; cursor:pointer; }
+    summary { font-weight:700; } details p { margin-top:10px; padding-top:10px; border-top:1px solid var(--border); color:var(--muted); font-size:.92rem; }
+    footer { border-top:1px solid var(--border); padding:24px; text-align:center; color:var(--muted); font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="logo">WILDLANDS</a>
+    <div class="links"><a href="#features">Atouts</a><a href="#rejoindre">Rejoindre</a><a href="#faq">FAQ</a></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="st">Chargement...</span></div>
+  </nav>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">🔥 Serveur Anarchy Francophone</div>
+      <h1>WILDLANDS</h1>
+      <p>Un monde ouvert <strong>100 % sans règles</strong>. Pille les bases, utilise tes clients cheats et combats sans aucune limite sur Minecraft Java.</p>
+      <div class="ip-bar"><span class="ip-code">wildlands-smp.ice.lol</span><button class="btn-copy" id="cb" onclick="copyIP()">📋 Copier l'IP</button></div>
+      <div class="actions">
+        <a class="btn-discord" href="https://discord.gg/tZXQ2TrXeH" target="_blank" rel="noopener">💬 Rejoindre le Discord</a>
+        <a class="btn-sec" href="#rejoindre">🎮 Comment jouer</a>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><strong>0 Règle</strong><span>Anarchy Pur</span></div>
+      <div class="stat"><strong>Cheats ON</strong><span>Style 2b2t</span></div>
+      <div class="stat"><strong>Crack ON</strong><span>Accès Gratuit</span></div>
+      <div class="stat"><strong>1.19 — 1.21</strong><span>Java Edition</span></div>
+    </div>
+    <section id="features">
+      <h2>Pourquoi Wildlands ?</h2><p class="sub">Une survie brutale où tout est permis.</p>
+      <div class="grid">
+        <div class="card"><div>⚔️</div><h3>Liberté &amp; Grief</h3><p>Aucune zone protégée hors spawn. Pillage, trahisons et destructions 100 % libres.</p></div>
+        <div class="card"><div>⚡</div><h3>Cheats Autorisés</h3><p>Aucun anti-cheat actif : utilise Meteor, RusherHack, Future ou ton client favori.</p></div>
+        <div class="card"><div>💎</div><h3>Crystal PvP</h3><p>Affronte la communauté FR en Crystal PvP et cache ta base loin du spawn.</p></div>
+      </div>
+    </section>
+    <section id="rejoindre">
+      <h2>Rejoindre en 30 secondes</h2><p class="sub">Launchers officiels et Crack acceptés.</p>
+      <div class="grid">
+        <div class="card"><h3>1. Lance Minecraft Java</h3><p>Ouvre ton jeu en version <strong>1.19 à 1.21.x</strong>.</p></div>
+        <div class="card"><h3>2. Ajoute le serveur</h3><p>Multijoueur -&gt; Nouveau serveur -&gt; <strong>wildlands-smp.ice.lol</strong></p></div>
+        <div class="card"><h3>3. Rejoins le Discord</h3><p>Entre sur <strong>discord.gg/tZXQ2TrXeH</strong> pour les annonces et clans.</p></div>
+      </div>
+    </section>
+    <section id="faq">
+      <h2>Questions Fréquentes</h2><p class="sub">Infos utiles avant de commencer.</p>
+      <div class="faq">
+        <details><summary>Les versions Crack sont-elles acceptées ?</summary><p>Oui, comptes officiels et Crack sont tous acceptés.</p></details>
+        <details><summary>Y a-t-il des commandes /tpa ou /sethome ?</summary><p>Non, pur esprit Anarchy 2b2t sans téléportation.</p></details>
+      </div>
+    </section>
+  </div>
+  <footer><strong>WILDLANDS</strong> © 2026 • IP : <code>wildlands-smp.ice.lol</code> • Discord : <code>discord.gg/tZXQ2TrXeH</code></footer>
+  <script>
+    function copyIP(){navigator.clipboard.writeText("wildlands-smp.ice.lol");const b=document.getElementById("cb");b.textContent="✅ Copiée !";setTimeout(()=>b.textContent="📋 Copier l'IP",2000);}
+    fetch("https://api.mcsrvstat.us/3/wildlands-smp.ice.lol").then(r=>r.json()).then(d=>{const s=document.getElementById("st"),dot=document.getElementById("dot");if(d.online)s.textContent="En ligne • "+d.players.online+"/"+d.players.max;else{s.textContent="IP : wildlands-smp.ice.lol";dot.style.background="#f59e0b";}}).catch(()=>document.getElementById("st").textContent="Java 1.19-1.21 • Crack ON");
+  </script>
+</body>
+</html>
